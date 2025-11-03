@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Londres 💂‍♀️✨</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #FFD8A8; /* Naranja pastel */
+            color: #333;
+            padding: 50px;
+            transition: background-color 0.5s ease;
+        }
+        #login {
+            display: block;
+        }
+        #app {
+            display: none;
+        }
+        input {
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            background-color: #cc0000;
+            transform: scale(1.05);
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 22px;
+            font-style: italic;
+            color: #ff1a75;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div id="login">
+        <h1>Inicio sesión 🔐</h1>
+        <p>Introduce tus credenciales para entrar.</p>
+        <input type="text" id="username" placeholder="Usuario">
+        <br>
+        <input type="password" id="password" placeholder="Contraseña">
+        <br>
+        <button onclick="login()">Entrar</button>
+        <p id="error" style="color: red; display: none;">Usuario o contraseña incorrectos.</p>
+    </div>
+
+    <div id="app">
+        <h1>¡Bondia Puti! 🇬🇧🫶</h1>
+        <p>Haz clic para recibir instrucciones para el finde.</p>
+        <button onclick="showMessage()">Mostrar frase</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // Credenciales
+        const validUsername = "marina";
+        const validPassword = "tetas";
+
+        // Frases personalizadas ✨
+        const messages = [
+            "Meternos bronca cada vez que nos comamos la boca",
+            "Saltar de alegría cada vez que salga el sol",
+            "Saltar de alegría aunque no vayamos a ver el sol",
+            "Blíster de naproxeno para Anna",
+            "Objetivo: encontrar la mejor bakery gluten free en Londres",
+            "El agua de Londres sí que hidrata",
+            "Picante aparte",
+            "Cada vez que te quejes el inglés pides tú",
+            "Foto en un photo booth",
+            "Mandar una postal fea a Enric e Irene",
+            "Liar a Andrea con algún amigo de Pau"
+        ];
+
+        // Copia temporal de frases sin repetir
+        let frasesDisponibles = [...messages];
+
+        // Función de login con guardado de sesión
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === validUsername && password === validPassword) {
+                localStorage.setItem('loggedIn', 'true');
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        // Mostrar frase aleatoria sin repetir hasta que se acaben todas
+        function showMessage() {
+            if (frasesDisponibles.length === 0) {
+                frasesDisponibles = [...messages]; // Reiniciar cuando se acaben
+            }
+
+            const randomIndex = Math.floor(Math.random() * frasesDisponibles.length);
+            const fraseSeleccionada = frasesDisponibles.splice(randomIndex, 1)[0];
+
+            const messageDiv = document.getElementById('message');
+            messageDiv.style.opacity = 0;
+
+            setTimeout(() => {
+                messageDiv.textContent = fraseSeleccionada;
+                messageDiv.style.opacity = 1;
+            }, 300);
+        }
+
+        // Mantener sesión activa si ya se ha iniciado
+        window.onload = () => {
+            if (localStorage.getItem('loggedIn') === 'true') {
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
